@@ -1,0 +1,24 @@
+plugins { id 'com.android.application' version '8.7.3' }
+
+// Os arquivos do player web (raiz do repositório) entram no APK.
+def web = tasks.register('copyWeb', Copy) {
+    from(rootProject.file('..')) {
+        include 'index.html', 'style.css', 'app.js', 'parser.js', 'sw.js', 'manifest.webmanifest', 'icon.svg', 'vendor/**'
+    }
+    into layout.buildDirectory.dir('web')
+}
+
+android {
+    namespace 'io.github.jogadorum.araraplay'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'io.github.jogadorum.araraplay'
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+    sourceSets.main.assets.srcDir layout.buildDirectory.dir('web')
+}
+preBuild.dependsOn web
+dependencies { implementation 'androidx.webkit:webkit:1.12.1' }
