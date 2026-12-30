@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1720">
+  <title>Arara Play</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1><img src="icon.svg" alt="" width="28" height="28"> Arara Play</h1>
+    <input id="search" type="search" placeholder="Buscar canal ou filme" aria-label="Buscar">
+    <button id="open-add">+ Lista</button>
+  </header>
+
+  <main>
+    <section id="stage">
+      <video id="video" controls playsinline></video>
+      <p id="now">Escolha um item para assistir.</p>
+      <p id="status" role="status"></p>
+    </section>
+
+    <section id="browser">
+      <div class="row">
+        <select id="playlist" aria-label="Lista"></select>
+        <button id="remove" title="Apagar esta lista">Apagar</button>
+      </div>
+      <select id="group" aria-label="Categoria"></select>
+      <ul id="items"></ul>
+      <button id="more" hidden>Mostrar mais</button>
+    </section>
+  </main>
+
+  <dialog id="add">
+    <form id="add-form" method="dialog">
+      <h2>Adicionar lista</h2>
+      <p>Use apenas listas que você tem direito de acessar.</p>
+      <label>Nome <input id="f-name" placeholder="Minha lista"></label>
+      <label>Link M3U <input id="f-url" type="url" placeholder="https://..."></label>
+      <label>ou arquivo <input id="f-file" type="file" accept=".m3u,.m3u8,audio/x-mpegurl"></label>
+      <details>
+        <summary>ou conta Xtream</summary>
+        <label>Servidor <input id="f-server"></label>
+        <label>Usuário <input id="f-user" autocomplete="off"></label>
+        <label>Senha <input id="f-pass" type="password" autocomplete="off"></label>
+      </details>
+      <p id="add-error" role="alert"></p>
+      <div class="row">
+        <button type="button" id="cancel">Cancelar</button>
+        <button type="submit">Adicionar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="vendor/hls.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
